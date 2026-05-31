@@ -1,0 +1,66 @@
+# ~/.config/ghostty/config
+# 一份为「Claude Code + Oh My Zsh + yazi」优化的 Ghostty 配置示例
+# 改动后按 Cmd+Shift+, 重载，或重启 Ghostty。
+# 查看全部可用项：ghostty +show-config --default --docs
+
+# ---------- 字体 ----------
+# 推荐 Nerd Font，保证 kali-zsh-theme 的框线字符与图标正常显示
+font-family = "JetBrainsMono Nerd Font"
+font-size = 14
+# 行高/字间距（可选，注释掉用默认）
+adjust-cell-height = 12%
+
+# ---------- 主题 / 配色 ----------
+# 查看所有内置主题：ghostty +list-themes
+theme = "Catppuccin Mocha"
+# 也可以分别为亮/暗模式指定：
+# theme = light:catppuccin-latte,dark:catppuccin-mocha
+
+# ---------- 窗口外观 ----------
+background-opacity = 0.95
+background-blur = true
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+# macOS：透明标题栏，更现代
+macos-titlebar-style = transparent
+# 关闭窗口时不再二次确认（按需开启）
+confirm-close-surface = false
+
+# ---------- 光标 ----------
+cursor-style = bar
+cursor-style-blink = true
+
+# ---------- 交互 ----------
+mouse-hide-while-typing = true
+copy-on-select = true
+scrollback-limit = 10000000
+
+# ---------- macOS 把 Option 当作 Alt ----------
+# 让 zsh/yazi 里的 Alt 快捷键（如 Alt+方向键按词移动）生效
+macos-option-as-alt = true
+
+# ---------- Shell 集成 ----------
+# Ghostty 会自动检测 zsh/bash/fish 并注入集成（cmd 跳转、标题、cwd 继承等）
+shell-integration = detect
+shell-integration-features = cursor,sudo,title
+
+# ---------- 键位 ----------
+# 分屏（类似 tmux，但原生）
+keybind = cmd+d=new_split:right
+keybind = cmd+shift+d=new_split:down
+keybind = cmd+alt+left=goto_split:left
+keybind = cmd+alt+right=goto_split:right
+keybind = cmd+alt+up=goto_split:up
+keybind = cmd+alt+down=goto_split:down
+# 标签页
+keybind = cmd+t=new_tab
+keybind = cmd+w=close_surface
+# 快速清屏
+keybind = cmd+k=clear_screen
+
+# ---------- Claude Code：Shift+Enter 换行 ----------
+# 在 Claude Code 中用 Shift+Enter 插入换行而不是提交。
+# 推荐先在 Claude Code 里运行 /terminal-setup 自动配置；
+# 若需手动指定，可解除下面这行注释：
+# keybind = shift+enter=text:\n
